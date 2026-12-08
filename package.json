@@ -1,0 +1,51 @@
+{
+  "name": "alphatab-musora",
+  "version": "1.9.0-alpha.1891-musora.1",
+  "description": "alphaTab 1.9.0-alpha.1891 with Musora's notation changes",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/railroadmedia/alphatab-musora.git"
+  },
+  "homepage": "https://github.com/railroadmedia/alphatab-musora#readme",
+  "main": "dist/alphaTab.js",
+  "module": "dist/alphaTab.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/alphaTab.d.ts",
+      "import": "./dist/alphaTab.mjs",
+      "require": "./dist/alphaTab.js"
+    },
+    "./webpack": {
+      "types": "./dist/alphaTab.webpack.d.ts",
+      "import": "./dist/alphaTab.webpack.mjs",
+      "require": "./dist/alphaTab.webpack.js"
+    },
+    "./vite": {
+      "types": "./dist/alphaTab.vite.d.ts",
+      "import": "./dist/alphaTab.vite.mjs",
+      "require": "./dist/alphaTab.vite.js"
+    },
+    "./soundfont/*": "./dist/soundfont/*",
+    "./font/*": "./dist/font/*"
+  },
+  "files": [
+    "/dist/alphaTab*.js",
+    "/dist/alphaTab*.mjs",
+    "/dist/alphaTab*.ts",
+    "/dist/font/Bravura.*",
+    "/dist/font/Bravura*.txt",
+    "/dist/font/*.txt",
+    "/dist/soundfont/*",
+    "README.md",
+    "LICENSE",
+    "LICENSE.header",
+    "README.alphaTab.md",
+    "patches/alphatab.patch"
+  ],
+  "upstream": {
+    "name": "@coderline/alphatab",
+    "version": "1.9.0-alpha.1891",
+    "repository": "git+https://github.com/coderline/alphaTab.git"
+  }
+}
