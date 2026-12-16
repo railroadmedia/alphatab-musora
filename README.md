@@ -33,7 +33,7 @@ Install the tarball from this repository's releases and import `alphatab-musora`
 `@coderline/alphatab`:
 
 ```json
-"alphatab-musora": "https://github.com/railroadmedia/alphatab-musora/releases/download/v1.9.0-alpha.1891-musora.1/alphatab-musora-1.9.0-alpha.1891-musora.1.tgz"
+"alphatab-musora": "https://github.com/railroadmedia/alphatab-musora/releases/download/v1.9.0-alpha.1891-musora.2/alphatab-musora-1.9.0-alpha.1891-musora.2.tgz"
 ```
 
 ## Changes from upstream
@@ -64,6 +64,14 @@ Install the tarball from this repository's releases and import `alphatab-musora`
 - **Lower-voice rests below** — a rest in a secondary voice that collides with another voice is
   moved below it. alphaTab moved the second voice's rests above everything instead, so a rest of
   the stems-down voice ended up above the staff.
+- **Note heads in alphaTex** — alphaTex had no way to write a note's own head symbol (`Note.style.noteHead`),
+  so the x heads of a spoken vocal line became normal heads when a MusicXML score was written out as
+  alphaTex. The note properties `head <MusicFontSymbol name>` (e.g. `C4{head noteheadXBlack}.4`) and
+  `headcenter` (`noteHeadCenterOnStem`) now read and write it.
+- **Empty beats in alphaTex** — the MusicXML importer fills a `<forward>` gap with an empty beat
+  that draws nothing and lasts the whole gap (`Beat.isEmpty`, `overrideDisplayDuration`). alphaTex
+  wrote it as a plain rest of its nominal length (a 256th), so everything after it in the voice
+  moved earlier. The beat property `empty [ticks]` (e.g. `r.256{empty 1920}`) now reads and writes it.
 - **Hidden first staff** — `StaffSystem.getBarX` read the first staff of the first track straight
   from the model, so hiding that staff (every notation flag off) crashed the horizontal layout with a
   null renderer. It now reads the first staff that is actually drawn.

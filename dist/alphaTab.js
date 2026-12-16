@@ -9207,6 +9207,7 @@
 			]
 		]], [[[106], 0], [[106], 0]]]]]);
 		static beatProperties = AlphaTex1LanguageDefinitions._props([
+			["empty", [[[[106], 1]]]],
 			["f", null],
 			["fo", null],
 			["vs", null],
@@ -9510,6 +9511,8 @@
 			["psd", null],
 			["h", null],
 			["lht", null],
+			["head", [[[[100, 107], 0]]]],
+			["headcenter", null],
 			["g", null],
 			["ac", null],
 			["hac", null],
@@ -13937,6 +13940,10 @@
 			const result = this._checkArgumentTypes(importer, [AlphaTex1LanguageDefinitions.beatProperties], p, tag, p.arguments);
 			if (result !== void 0) return result;
 			switch (tag) {
+				case "empty":
+					beat.isEmpty = true;
+					if (p.arguments && p.arguments.arguments.length > 0) beat.overrideDisplayDuration = p.arguments.arguments[0].value;
+					return ApplyNodeResult.Applied;
 				case "f":
 					beat.fade = FadeType.FadeIn;
 					return ApplyNodeResult.Applied;
@@ -14447,6 +14454,25 @@
 				case "lht":
 					note.isLeftHandTapped = true;
 					return ApplyNodeResult.Applied;
+				case "head":
+					const noteHead = AlphaTex1LanguageHandler._noteHeads.get(p.arguments.arguments[0].text.toLowerCase());
+					if (noteHead === void 0) {
+						importer.addSemanticDiagnostic({
+							code: AlphaTexDiagnosticCode.AT209,
+							message: `Unexpected note head '${p.arguments.arguments[0].text}', expected the name of a MusicFontSymbol`,
+							severity: AlphaTexDiagnosticsSeverity.Error,
+							start: p.arguments.arguments[0].start,
+							end: p.arguments.arguments[0].end
+						});
+						return ApplyNodeResult.NotAppliedSemanticError;
+					}
+					note.style ??= new NoteStyle();
+					note.style.noteHead = noteHead;
+					return ApplyNodeResult.Applied;
+				case "headcenter":
+					note.style ??= new NoteStyle();
+					note.style.noteHeadCenterOnStem = true;
+					return ApplyNodeResult.Applied;
 				case "g":
 					note.isGhost = true;
 					return ApplyNodeResult.Applied;
@@ -14604,6 +14630,7 @@
 				return points;
 			} else return;
 		}
+		static _noteHeads = new Map(Object.keys(MusicFontSymbol).filter((k) => Number.isNaN(Number(k))).map((k) => [k.toLowerCase(), MusicFontSymbol[k]]));
 		static _parseEnumValue(importer, p, name, lookup, valueIndex = 0) {
 			if (valueIndex >= p.arguments.length) return;
 			const txt = p.arguments[valueIndex].text;
@@ -14921,6 +14948,8 @@
 			}
 			if (note.isHammerPullOrigin) Atnf.prop(properties, "h");
 			if (note.isLeftHandTapped) Atnf.prop(properties, "lht");
+			if (note.style?.noteHead !== void 0 && note.style.noteHead !== MusicFontSymbol.None) Atnf.prop(properties, "head", Atnf.identValue(MusicFontSymbol[note.style.noteHead]));
+			if (note.style?.noteHeadCenterOnStem) Atnf.prop(properties, "headcenter");
 			if (note.isGhost) Atnf.prop(properties, "g");
 			switch (note.accentuated) {
 				case AccentuationType.Normal:
@@ -14982,6 +15011,7 @@
 			else if (beat.dots > 0) Atnf.prop(properties, "d");
 			if (beat.pickStroke === PickStroke.Up) Atnf.prop(properties, "su");
 			else if (beat.pickStroke === PickStroke.Down) Atnf.prop(properties, "sd");
+			if (beat.isEmpty) Atnf.prop(properties, "empty", beat.overrideDisplayDuration !== void 0 ? Atnf.args([Atnf.number(beat.overrideDisplayDuration)]) : void 0);
 			if (beat.hasTuplet) Atnf.prop(properties, "tu", Atnf.args([Atnf.number(beat.tupletNumerator), Atnf.number(beat.tupletDenominator)]));
 			if (beat.hasWhammyBar) {
 				const tbeArgs = Atnf.args([Atnf.ident(AlphaTex1EnumMappings.whammyTypeReversed.get(beat.whammyBarType)), Atnf.ident(AlphaTex1EnumMappings.bendStyleReversed.get(beat.whammyStyle))], true);
