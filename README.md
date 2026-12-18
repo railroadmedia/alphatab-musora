@@ -33,7 +33,7 @@ Install the tarball from this repository's releases and import `alphatab-musora`
 `@coderline/alphatab`:
 
 ```json
-"alphatab-musora": "https://github.com/railroadmedia/alphatab-musora/releases/download/v1.9.0-alpha.1891-musora.2/alphatab-musora-1.9.0-alpha.1891-musora.2.tgz"
+"alphatab-musora": "https://github.com/railroadmedia/alphatab-musora/releases/download/v1.9.0-alpha.1891-musora.3/alphatab-musora-1.9.0-alpha.1891-musora.3.tgz"
 ```
 
 ## Changes from upstream
@@ -75,3 +75,7 @@ Install the tarball from this repository's releases and import `alphatab-musora`
 - **Hidden first staff** — `StaffSystem.getBarX` read the first staff of the first track straight
   from the model, so hiding that staff (every notation flag off) crashed the horizontal layout with a
   null renderer. It now reads the first staff that is actually drawn.
+- **Horizontal bounds lookup built once** — `HorizontalScreenLayout` built the bounds lookup of the
+  whole staff system once per partial, so with one bar per partial the lookup held every bar once for
+  each bar in the score. A 132-bar song kept 17,424 bar bounds instead of 132. It is now built once,
+  before the partials are registered.

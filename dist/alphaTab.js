@@ -63050,6 +63050,7 @@
 			this._finalizeStaffSystem();
 			this.height = Math.floor(this._system.y + this._system.height);
 			this.width = this._system.x + this._system.width + this.pagePadding[2];
+			this._system.buildBoundingsLookup(0, 0);
 			currentBarIndex = 0;
 			let x = 0;
 			for (let i = 0; i < partials.length; i++) {
@@ -63067,7 +63068,6 @@
 				x += partial.width;
 				const partialBarIndex = currentBarIndex;
 				const partialIndex = i;
-				this._system.buildBoundingsLookup(0, 0);
 				this.registerPartial(e, (canvas) => {
 					let renderX = this._system.getBarX(partial.masterBars[0].index) + this._system.accoladeWidth;
 					if (partialIndex === 0) renderX -= this._system.x + this._system.accoladeWidth;
